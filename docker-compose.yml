@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: cohabit-postgres
+    environment:
+      POSTGRES_DB: cohabit
+      POSTGRES_USER: cohabit
+      POSTGRES_PASSWORD: cohabit
+    ports:
+      - "5432:5432"
+    volumes:
+      - cohabit_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cohabit -d cohabit"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  cohabit_pgdata:
